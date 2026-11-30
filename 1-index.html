@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairo Sunrise - AI Video Study</title>
+<style>
+  :root { color-scheme: dark; --ink:#f6efe6; --sun:#ffb45c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:#0b0a12; color:var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .hero { position:relative; height:100vh; min-height:560px; overflow:hidden;
+    background: linear-gradient(180deg, #17122b 0%, #3b2440 34%, #8c4a44 62%, #e0804a 80%, #ffc07a 100%); }
+  .glow { position:absolute; left:50%; bottom:16%; width:520px; height:520px; margin-left:-260px;
+    border-radius:50%; background: radial-gradient(circle, rgba(255,206,140,.95) 0%, rgba(255,150,80,.45) 38%, rgba(255,120,60,0) 70%);
+    animation: rise 14s ease-in-out infinite alternate; }
+  @keyframes rise { from { transform: translateY(26px) scale(.97); opacity:.85 } to { transform: translateY(-16px) scale(1.04); opacity:1 } }
+  .stars { position:absolute; inset:0; background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff8 40%, transparent 41%),
+      radial-gradient(1.2px 1.2px at 32% 9%, #fff7 40%, transparent 41%),
+      radial-gradient(1.6px 1.6px at 58% 22%, #fff6 40%, transparent 41%),
+      radial-gradient(1.1px 1.1px at 76% 12%, #fff8 40%, transparent 41%),
+      radial-gradient(1.3px 1.3px at 88% 26%, #fff5 40%, transparent 41%);
+    animation: twinkle 7s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity:.35 } to { opacity:.9 } }
+  .skyline { position:absolute; left:0; right:0; bottom:0; height:46vh; min-height:230px; }
+  .haze { position:absolute; left:0; right:0; bottom:0; height:32vh;
+    background: linear-gradient(0deg, rgba(255,170,110,.35), rgba(255,170,110,0)); filter: blur(6px); }
+  .copy { position:relative; z-index:3; max-width:760px; margin:0 auto; padding:76px 28px 0; text-align:center; }
+  .kicker { letter-spacing:.34em; text-transform:uppercase; font-size:12px; color:#ffd9a8; opacity:.85; }
+  h1 { font-size: clamp(38px, 7vw, 74px); line-height:1.02; margin:16px 0 14px; letter-spacing:-.02em; }
+  h1 span { color:var(--sun); }
+  .lede { font-size:17px; line-height:1.65; color:#f2e2d4; opacity:.9; max-width:560px; margin:0 auto; }
+  .badges { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .badge { border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07);
+    padding:8px 14px; border-radius:999px; font-size:13px; backdrop-filter: blur(6px); }
+  .scroll { position:absolute; bottom:22px; left:0; right:0; text-align:center; font-size:12px;
+    letter-spacing:.22em; text-transform:uppercase; color:#ffd9a8; opacity:.7; z-index:4; }
+  section { padding:86px 28px; max-width:1000px; margin:0 auto; }
+  h2 { font-size:clamp(24px,3.4vw,34px); margin:0 0 14px; letter-spacing:-.01em; }
+  p { line-height:1.75; color:#d9d2ca; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:34px; }
+  .card { border:1px solid #2a2536; background:#141120; border-radius:18px; padding:22px; }
+  .card h3 { margin:0 0 8px; font-size:17px; }
+  .card p { margin:0; font-size:14.5px; color:#b9b1a8; }
+  .num { font-size:12px; letter-spacing:.24em; color:#ffb45c; text-transform:uppercase; }
+  footer { border-top:1px solid #211d2e; padding:34px 28px 46px; text-align:center; color:#7d7488; font-size:13px; }
+  .steps { counter-reset:s; display:grid; gap:14px; margin-top:28px; }
+  .step { display:flex; gap:16px; align-items:flex-start; border-left:2px solid #2f2a44; padding:2px 0 2px 18px; }
+  .step b { color:#ffd9a8; font-weight:600; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stars"></div>
+  <div class="glow"></div>
+  <div class="haze"></div>
+  <div class="copy">
+    <div class="kicker">AI video study · Cairo</div>
+    <h1>The city wakes<br><span>before the sun does</span></h1>
+    <p class="lede">A short study of a generated sunrise over Cairo: how two video models handle haze, warm light and a skyline that is mostly silhouette.</p>
+    <div class="badges">
+      <span class="badge">magi2</span>
+      <span class="badge">seedance 2.5</span>
+      <span class="badge">text to video</span>
+      <span class="badge">no camera move</span>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2a1a2c"/><stop offset="100%" stop-color="#150d1a"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#sil)" d="M0,320 L0,236 L52,236 L52,206 L96,206 L96,244 L150,244 L150,214 L168,214 L168,168 L176,168 L176,214 L214,214 L214,250 L268,250 L268,222 L300,222 L300,196 L308,196 L308,222 L352,222 L352,256 L410,256 L410,228 L444,228 L444,188 L452,188 L452,228 L500,228 L500,262 L560,262 L560,240 L600,240 L600,206 L608,206 L608,240 L660,240 L660,268 L720,268 L720,244 L762,244 L762,212 L770,212 L770,244 L820,244 L820,272 L880,272 L880,246 L920,246 L920,220 L928,220 L928,246 L980,246 L980,276 L1040,276 L1040,252 L1084,252 L1084,226 L1092,226 L1092,252 L1140,252 L1140,284 L1200,284 L1200,320 Z"/>
+    <path fill="#0f0a14" opacity=".92" d="M0,320 L0,286 L120,286 L120,300 L240,300 L240,282 L360,282 L360,302 L480,302 L480,288 L600,288 L600,306 L720,306 L720,290 L840,290 L840,308 L960,308 L960,292 L1080,292 L1080,310 L1200,310 L1200,320 Z"/>
+    <path fill="url(#sil)" d="M905,320 L935,196 L965,320 Z"/>
+    <path fill="url(#sil)" d="M985,320 L1010,224 L1035,320 Z"/>
+  </svg>
+  <div class="scroll">scroll</div>
+</header>
+
+<section>
+  <div class="num">01 · the shot</div>
+  <h2>One frame, two attempts</h2>
+  <p>The prompt is deliberately dull: a wide shot of Cairo at sunrise, no camera movement, thin haze near the ground, warm light climbing the buildings. What changes between models is not the idea, it is the air. One model keeps the haze even across the frame, the other pushes it into the foreground and lets the far towers go soft.</p>
+  <div class="grid">
+    <div class="card"><h3>magi2</h3><p>Cleaner geometry. Minarets hold their edges, the sky gradient stays smooth, the foreground reads a little flat.</p></div>
+    <div class="card"><h3>seedance 2.5</h3><p>Stronger depth. Haze pools low and drifts, silhouettes soften, the light wraps around the rooftops instead of sitting behind them.</p></div>
+    <div class="card"><h3>both</h3><p>Keep the horizon low in frame and the warm band narrow. A wide sunrise loses its tension when the orange fills the whole sky.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="num">02 · what to look at</div>
+  <h2>Three things that sell a generated sunrise</h2>
+  <div class="steps">
+    <div class="step"><div><b>Silhouette first.</b> Buildings should be near black. If the rooftops carry detail, the sun looks painted on.</div></div>
+    <div class="step"><div><b>Haze has direction.</b> Ground haze should sit lowest and thickest near the horizon line, not evenly across the frame.</div></div>
+    <div class="step"><div><b>Slow light.</b> Over four seconds the brightness should climb, not flicker. Flicker is the fastest way to make a clip read as generated.</div></div>
+  </div>
+</section>
+
+<footer>A study page for one generated clip. Rebuilt as a web page, no video file, no libraries.</footer>
+</body>
+</html>
